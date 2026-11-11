@@ -1,0 +1,20 @@
+{
+  "name": "bossify-promo-video",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts Promo out/bossify-promo.mp4 --codec=h264 --crf=16 --enforce-audio-track",
+    "voiceover": "node scripts/voiceover.mjs",
+    "music": "node scripts/music.mjs",
+    "render:music": "remotion render src/index.ts PromoMusic out/bossify-promo-music.mp4 --codec=h264 --crf=16"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.542",
+    "@remotion/google-fonts": "^4.0.542",
+    "@types/react": "^19.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.542",
+    "typescript": "^7.0.2"
+  }
+}
