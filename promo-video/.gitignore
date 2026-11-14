@@ -1,2 +1,9 @@
 node_modules
 out
+.demo-profile
+demo-raw
+public/demo/
+public/demo2/frames/
+public/demo2/*-frames/
+public/demo2/music.wav
+public/demo2/*.mp4
