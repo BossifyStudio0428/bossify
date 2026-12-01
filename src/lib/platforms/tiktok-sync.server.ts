@@ -6,6 +6,8 @@ import {
   getTikTokOrderDetail,
   getTikTokOrderTransactions,
   refreshTikTokAccessToken,
+  tiktokExpiryToIso,
+  tiktokTokenNeedsRefresh,
   type TikTokOrderDetail,
 } from "@/lib/platforms/tiktok.server";
 import { calculateOrderFinancials, type OrderItemInput } from "@/lib/orderMath";
@@ -61,8 +63,7 @@ export async function syncPendingTikTokOrders(userId: string): Promise<SyncResul
 
   // Refresh the access token if it's expired or close to expiring.
   let accessToken = decryptToken(c.access_token_encrypted);
-  const expiresAt = c.token_expires_at ? new Date(c.token_expires_at).getTime() : 0;
-  if (expiresAt - Date.now() < TOKEN_REFRESH_MARGIN_MS) {
+  if (tiktokTokenNeedsRefresh(c.token_expires_at, TOKEN_REFRESH_MARGIN_MS)) {
     const refreshed = await refreshTikTokAccessToken(decryptToken(c.refresh_token_encrypted));
     accessToken = refreshed.access_token;
     await supabaseAdmin
@@ -70,7 +71,7 @@ export async function syncPendingTikTokOrders(userId: string): Promise<SyncResul
       .update({
         access_token_encrypted: encryptToken(refreshed.access_token),
         refresh_token_encrypted: encryptToken(refreshed.refresh_token),
-        token_expires_at: new Date(Date.now() + refreshed.access_token_expire_in * 1000).toISOString(),
+        token_expires_at: tiktokExpiryToIso(refreshed.access_token_expire_in),
       } as any)
       .eq("id", c.id);
   }

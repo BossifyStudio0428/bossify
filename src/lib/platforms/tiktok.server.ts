@@ -295,6 +295,30 @@ export async function getTikTokOrderTransactionsRaw(
  * Refresh an expired/expiring TikTok access token using the stored
  * refresh token. Refresh tokens are long-lived but access tokens expire.
  */
+/**
+ * TikTok Shop returns access_token_expire_in / refresh_token_expire_in as an
+ * ABSOLUTE Unix time (seconds), not "seconds from now". Treating it as a
+ * duration put token_expires_at ~57 years in the future, so the access token
+ * was never refreshed and every sync failed with 105002 "Expired
+ * credentials" about a week after connecting. Accepts either form.
+ */
+export function tiktokExpiryToIso(expireIn: number): string {
+  const ms = expireIn > 1_000_000_000 ? expireIn * 1000 : Date.now() + expireIn * 1000;
+  return new Date(ms).toISOString();
+}
+
+/**
+ * Whether a stored access token must be refreshed before use: it expires
+ * within the margin, or its stored expiry is implausibly far away (rows
+ * written before tiktokExpiryToIso existed hold dates decades out).
+ */
+export function tiktokTokenNeedsRefresh(tokenExpiresAt: string | null | undefined, marginMs: number): boolean {
+  const t = tokenExpiresAt ? new Date(tokenExpiresAt).getTime() : 0;
+  if (!Number.isFinite(t) || t === 0) return true;
+  const left = t - Date.now();
+  return left < marginMs || left > 30 * 24 * 60 * 60 * 1000;
+}
+
 export async function refreshTikTokAccessToken(refreshToken: string): Promise<TikTokTokenResponse> {
   const { appKey, appSecret } = getTikTokCreds();
   const u = new URL(TIKTOK_REFRESH_URL);

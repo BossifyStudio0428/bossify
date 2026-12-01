@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { externalSupabaseAdmin as supabaseAdmin } from "@/integrations/supabase/external-admin.server";
 import { verifyOAuthState } from "@/lib/platforms/oauth-state.server";
-import { exchangeTikTokCode, getTikTokAuthorizedShops } from "@/lib/platforms/tiktok.server";
+import { exchangeTikTokCode, getTikTokAuthorizedShops, tiktokExpiryToIso } from "@/lib/platforms/tiktok.server";
 import { encryptToken } from "@/lib/platforms/crypto.server";
 
 function escHtml(s: string): string {
@@ -65,7 +65,7 @@ export const Route = createFileRoute("/api/public/oauth/tiktok/callback")({
 
         try {
           const tok = await exchangeTikTokCode(code);
-          const expiresAt = new Date(Date.now() + tok.access_token_expire_in * 1000).toISOString();
+          const expiresAt = tiktokExpiryToIso(tok.access_token_expire_in);
 
           // App Review is approved (confirmed 2026-09-07), so the
           // "seller.shop.info" scope is active — we can resolve the real
