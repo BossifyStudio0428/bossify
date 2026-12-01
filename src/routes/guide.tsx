@@ -16,6 +16,7 @@ import {
   TriangleAlert,
 } from "lucide-react";
 import { useI18n } from "@/contexts/I18nContext";
+import { YouTubeVideo } from "@/components/YouTubeVideo";
 
 // Standalone step-by-step guide/help page, linked from More. Content is
 // long-form instructional prose rather than short UI labels, so — like
@@ -383,6 +384,13 @@ function GuidePage() {
         <h1 className="text-2xl font-bold text-foreground">{pageTitle}</h1>
         <p className="text-sm text-muted-foreground">{pageSubtitle}</p>
       </div>
+      <section className="hidden lg:block rounded-2xl bg-card border border-border/60 shadow-[var(--shadow-card)] p-4 lg:p-5 space-y-3">
+        <div>
+          <h2 className="text-base font-bold text-foreground">{tr(lang, "视频教学：看一遍就会用", "Video: lihat cara guna Bossify", "Video walkthrough")}</h2>
+          <p className="text-xs text-muted-foreground mt-0.5">{tr(lang, "从订单进来到算出真实利润，完整走一遍。", "Dari pesanan masuk hingga untung sebenar, langkah demi langkah.", "From an order coming in to your real profit, step by step.")}</p>
+        </div>
+        <YouTubeVideo title={tr(lang, "Bossify 视频教学", "Video Bossify", "Bossify walkthrough")} />
+      </section>
       <div className="hidden lg:grid lg:grid-cols-[280px_1fr] lg:gap-6 lg:items-start">
         <nav className="rounded-2xl bg-card border border-border/60 shadow-[var(--shadow-card)] p-2 space-y-1">
           {sections.map((s) => {
@@ -438,6 +446,14 @@ function GuidePage() {
         <h1 className="text-lg font-bold text-foreground">{pageTitle}</h1>
       </div>
       <p className="text-xs text-muted-foreground -mt-3 ml-11">{pageSubtitle}</p>
+
+      <section className="rounded-2xl bg-card border border-border/60 shadow-[var(--shadow-card)] p-4 lg:p-5 space-y-3">
+        <div>
+          <h2 className="text-base font-bold text-foreground">{tr(lang, "视频教学：看一遍就会用", "Video: lihat cara guna Bossify", "Video walkthrough")}</h2>
+          <p className="text-xs text-muted-foreground mt-0.5">{tr(lang, "从订单进来到算出真实利润，完整走一遍。", "Dari pesanan masuk hingga untung sebenar, langkah demi langkah.", "From an order coming in to your real profit, step by step.")}</p>
+        </div>
+        <YouTubeVideo title={tr(lang, "Bossify 视频教学", "Video Bossify", "Bossify walkthrough")} />
+      </section>
 
       <div className="space-y-3">
         {sections.map((s) => {

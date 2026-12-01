@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { useI18n } from "@/contexts/I18nContext";
 import { LangSwitch } from "@/components/LangSwitch";
+import { YouTubeVideo } from "@/components/YouTubeVideo";
 import { FREE_LIMITS } from "@/contexts/SubscriptionContext";
 import { FALLBACK_PRICES, BUSINESS_FALLBACK_PRICES } from "@/lib/billing";
 import bossifyLogo from "@/assets/bossify-logo.png";
@@ -1527,53 +1528,6 @@ const REPORT_DESC_KEYS = [
   "reports_recon_desc",
 ] as const;
 
-const DEMO_YOUTUBE_ID = "F5rSEN9R0mg";
-
-function DemoVideo({ title }: { title: string }) {
-  const [playing, setPlaying] = useState(false);
-  const [thumb, setThumb] = useState(`https://i.ytimg.com/vi/${DEMO_YOUTUBE_ID}/maxresdefault.jpg`);
-  return (
-    <div
-      className="relative w-full overflow-hidden rounded-[22px] border"
-      style={{ aspectRatio: "16 / 9", borderColor: LINE, background: NIGHT, boxShadow: "0 30px 60px -30px rgba(28,15,56,0.55)" }}
-    >
-      {playing ? (
-        <iframe
-          className="absolute inset-0 h-full w-full"
-          src={`https://www.youtube-nocookie.com/embed/${DEMO_YOUTUBE_ID}?autoplay=1&rel=0&modestbranding=1&playsinline=1`}
-          title={title}
-          allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-          allowFullScreen
-        />
-      ) : (
-        <button
-          type="button"
-          onClick={() => setPlaying(true)}
-          aria-label={title}
-          className="group absolute inset-0 h-full w-full"
-        >
-          <img
-            src={thumb}
-            alt=""
-            loading="lazy"
-            onError={() => setThumb(`https://i.ytimg.com/vi/${DEMO_YOUTUBE_ID}/hqdefault.jpg`)}
-            className="absolute inset-0 h-full w-full object-cover"
-          />
-          <span className="absolute inset-0" style={{ background: "linear-gradient(180deg, rgba(28,15,56,0.05) 40%, rgba(28,15,56,0.45))" }} />
-          <span
-            className="absolute left-1/2 top-1/2 flex h-16 w-16 sm:h-20 sm:w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full transition-transform group-hover:scale-105"
-            style={{ background: ACCENT, boxShadow: "0 14px 34px -8px rgba(255,59,92,0.7)" }}
-          >
-            <svg viewBox="0 0 24 24" className="ml-1 h-7 w-7 sm:h-8 sm:w-8" fill="#FFFFFF" aria-hidden="true">
-              <path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z" />
-            </svg>
-          </span>
-        </button>
-      )}
-    </div>
-  );
-}
-
 function MarkIcon({ m, small = false }: { m: Mark; small?: boolean }) {
   const look = {
     y: { bg: GREEN, Icon: Check },
@@ -1889,7 +1843,7 @@ export function LandingPage() {
             <p className="text-[17px] lg:text-[18px] leading-relaxed" style={{ color: INK_SOFT }}>{x.demoSub}</p>
           </Reveal>
           <Reveal delay={100}>
-            <DemoVideo title={x.demoTitle} />
+            <YouTubeVideo title={x.demoTitle} />
           </Reveal>
         </div>
       </section>

@@ -1,5 +1,5 @@
 import { Outlet, Link, useLocation, useNavigate } from "@tanstack/react-router";
-import { Home, ClipboardList, Plus, Package, Users, Briefcase, Building2, Wallet, TrendingUp, Bell as BellIcon, MoreHorizontal, ShoppingBag, HeartPulse, BarChart3, FileText, Flame, TriangleAlert, MessageCircle, BookOpen, Layers, Search as SearchIcon, Settings as SettingsIcon, ChevronDown, Sparkles } from "lucide-react";
+import { Home, ClipboardList, Plus, Package, Users, Briefcase, Building2, Wallet, TrendingUp, Bell as BellIcon, MoreHorizontal, ShoppingBag, HeartPulse, BarChart3, FileText, Flame, TriangleAlert, MessageCircle, BookOpen, Layers, Search as SearchIcon, Settings as SettingsIcon, ChevronDown, Sparkles, UserCircle, CreditCard } from "lucide-react";
 import { memo, useEffect, useState } from "react";
 import { AuthProvider, useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
@@ -672,7 +672,7 @@ function useDesktopNav() {
 const SIDEBAR_BG = "#1C0F38";
 
 const DesktopSidebar = memo(function DesktopSidebar() {
-  const { lang } = useI18n();
+  const { lang, t } = useI18n();
   const { isPro } = useSubscription();
   const { groups, guideLabel } = useDesktopNav();
   return (
@@ -701,7 +701,16 @@ const DesktopSidebar = memo(function DesktopSidebar() {
             ))}
           </div>
         ))}
+        {/* Account: profile and subscription, plus the guide */}
         <div className="mt-4 border-t pt-3" style={{ borderColor: "rgba(255,255,255,0.12)" }}>
+          <p
+            className="px-3 pb-1.5 text-[10.5px] uppercase tracking-[0.14em]"
+            style={{ color: "rgba(255,255,255,0.45)", fontFamily: '"IBM Plex Mono", ui-monospace, monospace' }}
+          >
+            {lang === "zh" ? "账号" : lang === "ms" ? "Akaun" : "Account"}
+          </p>
+          <SideNavLink to="/profile" label={t("more_profile")} icon={UserCircle} />
+          <SideNavLink to="/plans" label={t("more_subscription")} icon={CreditCard} />
           <SideNavLink to="/guide" label={guideLabel} icon={BookOpen} />
         </div>
       </nav>
